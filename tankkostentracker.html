@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tankkosten Tracker für Android – Dein Tankbuch für die Hosentasche</title>
-  <meta name="description" content="Der Tankkosten Tracker erfasst Tankungen, Kilometerstände und Kosten lokal auf dem Gerät und zeigt Verbrauchsstatistiken.">
+  <meta name="description" content="Der Tankkosten Tracker erfasst Tankungen, Kilometerstände und Kosten lokal auf dem Gerät und zeigt Verbrauchsstatistiken, auch bei Teilbetankungen korrekt. Mit Backup und CSV-Export.">
   <meta name="color-scheme" content="light dark">
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -52,7 +52,7 @@
         </div>
         <div class="hero-visual">
           <figure class="phone">
-            <img src="AppDaten/TankkostenTracker/screenshoteins.png" alt="Dashboard des Tankkosten Trackers mit Verbrauch, Kosten pro 100 km und Gesamtübersicht" width="383" height="862">
+            <img src="AppDaten/TankkostenTracker/screenshoteins.png" alt="Dashboard des Tankkosten Trackers mit Verbrauch, Kosten pro 100 km und Gesamtübersicht" width="1080" height="1920">
           </figure>
         </div>
       </div>
@@ -73,7 +73,7 @@
           </ul>
         </div>
         <div class="showcase reveal">
-          <img src="AppDaten/TankkostenTracker/vorstellungsgrafik.jpg" alt="Vorstellungsgrafik: Auto Tankkosten-Tracker – Tanken, Verbrauch und Kosten verfolgen" width="1488" height="720" loading="lazy">
+          <img src="AppDaten/TankkostenTracker/vorstellungsgrafik.png" alt="Vorstellungsgrafik: Tankkosten Tracker – Tankungen erfassen, Verbrauch und Kosten immer im Blick" width="1024" height="500" loading="lazy">
         </div>
       </div>
     </section>
@@ -86,20 +86,28 @@
         </div>
         <div class="gallery" tabindex="0" role="region" aria-label="Screenshots des Tankkosten Trackers">
           <figure class="shot">
-            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshoteins.png" alt="Dashboard mit aktuellem Überblick" width="383" height="862" loading="lazy"></div>
+            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshoteins.png" alt="Dashboard mit Verbrauch, Kosten pro 100 km und Gesamtübersicht" width="1080" height="1920" loading="lazy"></div>
             <figcaption>Dashboard</figcaption>
           </figure>
           <figure class="shot">
-            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshotzwei.png" alt="Formular zum Erfassen einer neuen Tankung" width="383" height="862" loading="lazy"></div>
+            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshotdrei.png" alt="Formular für eine neue Tankung mit Vorschlägen für bereits verwendete Tankstellen" width="1080" height="1920" loading="lazy"></div>
             <figcaption>Neue Tankung</figcaption>
           </figure>
           <figure class="shot">
-            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshotdrei.png" alt="Liste aller Tankungen mit Literpreis" width="383" height="862" loading="lazy"></div>
+            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshotzwei.png" alt="Liste der Tankungen mit Literpreis, Menge, Kosten und Verbrauch" width="1080" height="1920" loading="lazy"></div>
             <figcaption>Tankhistorie</figcaption>
           </figure>
           <figure class="shot">
-            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshotvier.png" alt="Statistik mit Durchschnittsverbrauch und Kosten" width="383" height="862" loading="lazy"></div>
+            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshotvier.png" alt="Statistik mit durchschnittlichem, letztem, bestem und schlechtestem Verbrauch" width="1080" height="1920" loading="lazy"></div>
             <figcaption>Statistik</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshotfuenf.png" alt="Diagramme zum Verbrauchs- und Literpreisverlauf im Dunkelmodus" width="1080" height="1920" loading="lazy"></div>
+            <figcaption>Diagramme</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><img src="AppDaten/TankkostenTracker/screenshotsechs.png" alt="Bereich Mehr mit Sicherheitskopien sowie CSV-Export und -Import" width="1080" height="1920" loading="lazy"></div>
+            <figcaption>Backup &amp; CSV</figcaption>
           </figure>
         </div>
       </div>
@@ -118,12 +126,22 @@
             <ul class="checklist">
               <li>Datum, Kilometerstand, Menge und Gesamtpreis, optional Tankstelle und Notiz</li>
               <li>Nur zwei von drei Werten nötig (Liter, Gesamtpreis, Preis pro Liter), der dritte wird berechnet</li>
+              <li>Schalter für Teilbetankungen, der Verbrauch stimmt trotzdem</li>
+              <li>Bereits verwendete Tankstellen werden beim Tippen vorgeschlagen</li>
               <li>Das heutige Datum ist vorausgewählt</li>
-              <li>Eingabeprüfung, z. B. bei Datum in der Zukunft oder zu niedrigem Kilometerstand</li>
             </ul>
           </article>
           <article class="feature reveal">
             <span class="feature-num">02</span>
+            <h3>Eingaben prüfen</h3>
+            <ul class="checklist">
+              <li>Hinweis auf Fehler, z. B. ein Datum in der Zukunft</li>
+              <li>Warnung bei ungewöhnlichen Werten: Kilometerstand mit einer Ziffer zu viel, auffälliger Literpreis oder unrealistischer Verbrauch</li>
+              <li>Stimmt der Wert, speicherst du trotzdem</li>
+            </ul>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-num">03</span>
             <h3>Tankungen verwalten</h3>
             <ul class="checklist">
               <li>Tankhistorie in zeitlicher Reihenfolge</li>
@@ -132,27 +150,27 @@
             </ul>
           </article>
           <article class="feature reveal">
-            <span class="feature-num">03</span>
+            <span class="feature-num">04</span>
             <h3>Automatische Berechnungen</h3>
             <ul class="checklist">
               <li>Preis pro Liter und gefahrene Strecke</li>
-              <li>Verbrauch in l/100 km</li>
+              <li>Verbrauch in l/100 km, von Volltankung zu Volltankung</li>
               <li>Kosten pro Kilometer und pro 100 km</li>
             </ul>
             <p class="muted" style="margin-top:.6rem">Bei der ersten Tankung fehlt noch die Vergleichstankung, daher sind Strecke und Verbrauch erst ab der zweiten möglich.</p>
           </article>
           <article class="feature reveal">
-            <span class="feature-num">04</span>
+            <span class="feature-num">05</span>
             <h3>Mehrere Fahrzeuge</h3>
             <ul class="checklist">
               <li>Beliebig viele Fahrzeuge mit Bezeichnung, Hersteller, Modell, Kennzeichen und Kilometerstand</li>
               <li>Das aktive Fahrzeug bestimmt Übersicht, Historie und Statistik</li>
-              <li>Fahrzeuge mit Tankungen lassen sich nicht versehentlich löschen</li>
+              <li>Löschen eines Fahrzeugs mit Tankungen nur nach ausdrücklicher Rückfrage, Fahrzeug und Tankungen werden dann gemeinsam entfernt</li>
               <li>Beim ersten Start wird „Mein Fahrzeug“ angelegt</li>
             </ul>
           </article>
           <article class="feature reveal">
-            <span class="feature-num">05</span>
+            <span class="feature-num">06</span>
             <h3>Dashboard</h3>
             <ul class="checklist">
               <li>Aktueller Kilometerstand, Durchschnittsverbrauch, Kosten pro 100 km</li>
@@ -162,30 +180,32 @@
             </ul>
           </article>
           <article class="feature reveal">
-            <span class="feature-num">06</span>
+            <span class="feature-num">07</span>
             <h3>Statistiken und Diagramme</h3>
             <ul class="checklist">
-              <li>Kennzahlen zu Verbrauch, Kosten und Strecke</li>
-              <li>Diagramme zu Verbrauch, Literpreis und Kosten pro 100 km</li>
-              <li>Tankstellenübersicht mit durchschnittlichem Literpreis</li>
+              <li>Verbrauch im Durchschnitt, bei der letzten Tankung sowie bester und schlechtester Wert</li>
+              <li>Durchschnittlicher Literpreis, Kosten pro km und pro 100 km, Gesamtkosten und Strecke</li>
+              <li>Diagramme zu Verbrauch, Literpreis und Kosten pro 100 km, Verbrauchsverlauf als Liste</li>
+              <li>Tankstellenübersicht mit durchschnittlichem Literpreis und Anzahl der Tankungen</li>
               <li>Zeitraumfilter: Woche, Monat, Jahr oder gesamt</li>
             </ul>
           </article>
           <article class="feature reveal">
-            <span class="feature-num">07</span>
+            <span class="feature-num">08</span>
             <h3>Datensicherung</h3>
             <ul class="checklist">
               <li>Backup erstellen, speichern oder teilen, z. B. per Cloud oder E-Mail</li>
               <li>Datei wird vor der Wiederherstellung geprüft</li>
-              <li>Automatische Sicherheitskopie vor jeder Wiederherstellung</li>
+              <li>Automatische Sicherheitskopie vor jeder Wiederherstellung, die letzten drei kannst du jederzeit zurückholen</li>
             </ul>
           </article>
           <article class="feature reveal">
-            <span class="feature-num">08</span>
-            <h3>Hilfe und Datenschutz</h3>
+            <span class="feature-num">09</span>
+            <h3>CSV-Export und -Import</h3>
             <ul class="checklist">
-              <li>Integrierte Bedienungsanleitung</li>
-              <li>Datenschutz- und Werbeeinstellungen jederzeit änderbar</li>
+              <li>Tankungen eines Fahrzeugs als CSV exportieren, z. B. für Excel</li>
+              <li>Tankungen aus einer Tabelle oder anderen App übernehmen, gängige Spaltennamen und Zahlenformate werden erkannt</li>
+              <li>Vorschau auf neue Tankungen, nichts wird doppelt übernommen</li>
             </ul>
           </article>
         </div>
@@ -194,15 +214,36 @@
     </section>
 
     <section class="section section-alt">
+      <div class="wrap split">
+        <div class="reveal">
+          <span class="eyebrow">Genau gerechnet</span>
+          <h2>Der Verbrauch stimmt, auch wenn du nicht volltankst.</h2>
+          <p class="muted">Die Zapfsäule misst nicht, wie viel du verbraucht hast, sondern wie viel du nachfüllst. Beides ist nur gleich, wenn der Tank vorher und nachher gleich voll ist. „Voll“ ist der einzige Füllstand, den du jedes Mal zuverlässig wieder erreichst. Deshalb rechnet die App von Volltankung zu Volltankung.</p>
+          <p class="muted">Tankst du nur teilweise, schaltest du beim Erfassen „Vollgetankt“ aus. Die App merkt sich die Menge und rechnet sie bei der nächsten Volltankung mit ein.</p>
+        </div>
+        <aside class="callout reveal">
+          <h3>Rechenbeispiel</h3>
+          <p>Dein Auto verbraucht 7 Liter auf 100 Kilometer.</p>
+          <ol class="calc">
+            <li><span>Nach 600 km teilweise getankt</span><strong>20 l</strong></li>
+            <li><span>Nach weiteren 600 km vollgetankt</span><strong>64 l</strong></li>
+            <li class="calc-total"><span>(20 + 64) l auf 1.200 km</span><strong>7,0 l/100 km</strong></li>
+          </ol>
+          <p class="calc-note">Würden beide Tankungen als Volltankung zählen, käme 3,3 und 10,7 l/100 km heraus.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="wrap grid">
         <div class="card reveal">
           <h3>Datenschutz</h3>
-          <p>Fahrzeug- und Tankdaten werden ausschließlich lokal auf dem Gerät gespeichert. Die App enthält Werbung von Google AdMob.</p>
+          <p>Fahrzeug- und Tankdaten werden ausschließlich lokal auf dem Gerät gespeichert. Backups und CSV-Dateien entstehen nur auf deinen Wunsch. Die App enthält Werbung von Google AdMob, deine Datenschutz- und Werbeeinstellungen kannst du jederzeit ändern.</p>
           <p><a href="AppPrivacyPolicy/TankkostenTracker/index.html">Datenschutzerklärung der App</a> &middot; <a href="datenschutz.html">Datenschutzübersicht</a></p>
         </div>
         <div class="card reveal">
           <h3>Support</h3>
-          <p>Fragen, Fehler oder Ideen? Schreib mir einfach.</p>
+          <p>Eine integrierte Bedienungsanleitung hilft dir bei Fragen. Fehler gefunden oder eine Idee? Schreib mir einfach.</p>
           <p><a class="btn btn-sm" href="kontakt.html">Zum Kontakt</a></p>
         </div>
       </div>

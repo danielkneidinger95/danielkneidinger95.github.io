@@ -11,22 +11,19 @@ Die Erklärung beschreibt den aktuellen Funktionsumfang von Tankkosten Tracker. 
 
 - keinen Login und kein Benutzerkonto verwendet,
 - keinen eigenen Server zur Speicherung von App-Daten verwendet,
-- Fahrzeug- und Tankungsdaten lokal auf dem Gerät in einer SQLite-Datenbank speichert,
+- Fahrzeug- und Tankungsdaten (inklusive optionalem Kennzeichen) lokal auf dem Gerät in einer SQLite-Datenbank speichert,
 - aus den Tankungsdaten Verbrauchs-, Kosten- und Kilometerkennzahlen berechnet,
 - Tankstellen und optionale Notizen als Bestandteil einer Tankung speichern kann,
+- Backups und CSV-Dateien nur auf Wunsch des Nutzers erstellt und an den Teilen-/Speicherdialog des Betriebssystems übergibt,
+- vor jeder Wiederherstellung bis zu drei Sicherheitskopien des bisherigen Datenstands lokal aufbewahrt,
 - keine Kamera-, Foto-, QR-Code- oder Standortfunktion verwendet,
 - Google-AdMob-Werbebanner auf Android integriert,
 - keine Cloud-Synchronisation verwendet,
 - keine externen Karten- oder Navigationsdienste verwendet.
 
-Die AdMob-Konfiguration verwendet im Repository zunächst Googles Test-App-ID und Test-Banner-ID. Vor einer produktiven Veröffentlichung müssen diese Werte durch die eigenen AdMob-Kennungen ersetzt und die Einwilligungs- und Datensicherheitsangaben geprüft werden.
+Die AdMob-Kennungen stehen in `Configuration/AdMobSettings.cs`: Debug-Builds verwenden Googles Test-Banner-ID, Release-Builds die eigenen AdMob-Kennungen der App. Anzeigen werden erst nach der Einwilligungsabfrage über das Google UMP SDK angefordert. Details stehen in [`../werbebanner-konzept.md`](../werbebanner-konzept.md). Vor jeder Veröffentlichung sind die Einwilligungs- und Datensicherheitsangaben mit dieser Datenschutzerklärung abzugleichen.
 
-Die festen Google-Testwerte sind:
-
-- Test-App-ID: `ca-app-pub-3940256099942544~3347511713`
-- Test-Banner-AdUnit-ID: `ca-app-pub-3940256099942544/6300978111`
-
-Für diese Testwerte ist keine eigene AdMob-Registrierung erforderlich. Eigene Produktionswerte werden in der AdMob-Konsole unter **Apps** sowie **Werbeeinheiten → Banner** erstellt. Testanzeigen dürfen während der Entwicklung nicht angeklickt werden.
+Zuletzt angepasst am 26. November 2026: Kennzeichen, Angabe „vollgetankt“, Backups, Sicherheitskopien und CSV-Dateien (Abschnitte 3.1, 3.4, 4 und 8) sowie die tatsächlich angeforderten Android-Berechtigungen (Abschnitt 5). Nach einer Änderung muss die veröffentlichte Fassung auf GitHub Pages aktualisiert werden.
 
 ## GitHub Pages
 

@@ -8,8 +8,11 @@ Link zum App-Store-Eintrag: https://play.google.com/store/apps/details?id=com.kn
 ### Tankungen erfassen
 - Trage Datum, Kilometerstand, getankte Menge, Gesamtpreis und optional Tankstelle und Notiz ein.
 - Du musst nur zwei der drei Werte angeben: Liter, Gesamtpreis oder Preis pro Liter. Die App berechnet den dritten Wert automatisch.
+- Nur teilweise getankt? Ein Schalter markiert die Tankung als Teilbetankung, und der Verbrauch stimmt trotzdem.
 - Das heutige Datum ist bereits vorausgewählt.
-- Die App prüft deine Eingaben und weist dich auf Fehler hin. Dazu gehören zum Beispiel ein Datum in der Zukunft oder ein Kilometerstand, der niedriger ist als bei der letzten Tankung.
+- Bereits verwendete Tankstellen schlägt die App beim Tippen vor. Ein Antippen genügt.
+- Die App prüft deine Eingaben und weist dich auf Fehler hin, zum Beispiel auf ein Datum in der Zukunft.
+- Bei ungewöhnlichen Werten warnt sie dich, damit sich keine Tippfehler einschleichen: etwa bei einem Kilometerstand mit einer Ziffer zu viel, einem auffälligen Literpreis oder einem unrealistischen Verbrauch. Stimmt der Wert, speicherst du trotzdem.
 
 ### Tankungen verwalten
 - In der Tankhistorie siehst du alle Tankungen in zeitlicher Reihenfolge.
@@ -27,10 +30,16 @@ Die App ermittelt für dich:
 
 Bei der allerersten Tankung sind Strecke und Verbrauch noch nicht berechenbar. Dafür braucht die App eine vorherige Tankung als Vergleich.
 
+**Volltankung und Teilbetankung**
+
+Die Zapfsäule misst nicht, wie viel du verbraucht hast, sondern wie viel du nachfüllst. Beides ist nur gleich, wenn der Tank vorher und nachher gleich voll ist. „Voll“ ist der einzige Füllstand, den du jedes Mal zuverlässig wieder erreichst. Deshalb rechnet die App von Volltankung zu Volltankung.
+
+Tankst du nur teilweise, schaltest du beim Erfassen „Vollgetankt“ aus. Die App merkt sich die Menge und rechnet sie bei der nächsten Volltankung mit ein. Ein Beispiel: Dein Auto verbraucht 7 Liter auf 100 Kilometer. Nach 600 Kilometern tankst du nur 20 Liter, nach weiteren 600 Kilometern wieder voll mit 64 Litern. Die App rechnet (20 + 64) Liter auf 1.200 Kilometer und zeigt richtig 7,0 Liter auf 100 Kilometer – statt 3,3 und 10,7, wenn beide Tankungen als Volltankung zählen würden.
+
 ### Mehrere Fahrzeuge
 - Lege beliebig viele Fahrzeuge an, mit Bezeichnung, Hersteller, Modell, Kennzeichen und Kilometerstand.
 - Wähle ein aktives Fahrzeug aus. Neue Tankungen, Übersicht, Historie und Statistik beziehen sich dann auf dieses Fahrzeug.
-- Fahrzeuge mit gespeicherten Tankungen kannst du nicht löschen. So geht deine Tankhistorie nicht verloren.
+- Beim Löschen eines Fahrzeugs mit Tankungen fragt die App ausdrücklich nach und entfernt dann Fahrzeug und Tankungen gemeinsam.
 - Beim ersten Start legt die App automatisch das Fahrzeug „Mein Fahrzeug“ an. Du kannst es jederzeit anpassen.
 
 ### Dashboard
@@ -44,7 +53,8 @@ Auf einen Blick siehst du für dein aktives Fahrzeug:
 Von hier aus kommst du direkt zur Erfassung einer neuen Tankung.
 
 ### Statistiken und Diagramme
-- Kennzahlen wie Durchschnittsverbrauch, Kosten pro Kilometer, Kosten pro 100 Kilometer, Gesamtkosten, gefahrene Kilometer und Anzahl der Tankungen
+- Verbrauch im Durchschnitt, bei der letzten Tankung sowie bester und schlechtester Wert
+- Kennzahlen wie durchschnittlicher Literpreis, Kosten pro Kilometer, Kosten pro 100 Kilometer, Gesamtkosten, gefahrene Kilometer und Anzahl der Tankungen
 - Diagramme zu Verbrauch, Literpreis und Kosten pro 100 Kilometer
 - Verbrauchsverlauf als Liste
 - Tankstellenübersicht mit durchschnittlichem Literpreis und Anzahl der Tankungen je Tankstelle, damit du siehst, wo es günstig ist
@@ -53,7 +63,12 @@ Von hier aus kommst du direkt zur Erfassung einer neuen Tankung.
 ### Datensicherung und Wiederherstellung
 - Du kannst jederzeit ein Backup deiner Daten erstellen und es speichern oder teilen, zum Beispiel in einer Cloud oder per E-Mail.
 - Zum Wiederherstellen wählst du eine Backup-Datei aus. Die App prüft die Datei zuerst.
-- Vor jeder Wiederherstellung legt die App automatisch eine Sicherheitskopie deiner aktuellen Daten an.
+- Vor jeder Wiederherstellung legt die App automatisch eine Sicherheitskopie deiner aktuellen Daten an. Die letzten drei kannst du jederzeit zurückholen.
+
+### CSV-Export und -Import
+- Exportiere die Tankungen eines Fahrzeugs als CSV-Datei, zum Beispiel für eine eigene Auswertung in Excel.
+- Übernimm Tankungen aus einer CSV-Datei, etwa aus einer Tabelle oder einer anderen App. Die App erkennt gängige Spaltennamen und Zahlenformate.
+- Vor dem Import siehst du, wie viele Tankungen neu sind. Bereits vorhandene Tankungen werden nicht doppelt übernommen.
 
 ### Hilfe und Datenschutz
 - Eine integrierte Bedienungsanleitung hilft dir bei Fragen.

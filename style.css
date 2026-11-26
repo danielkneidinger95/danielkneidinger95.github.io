@@ -407,9 +407,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .hero-visual .phone { --phone-w: 210px; }
-.hero-visual .phone + .phone { margin-left: -46px; margin-top: 3.5rem; transform: rotate(4deg); }
-.hero-visual .phone:first-child { transform: rotate(-4deg); position: relative; z-index: 1; }
-.hero-visual .phone:only-child { transform: none; }
+.hero-visual .promo { --phone-w: 260px; }
+/* Zwei Geräte nebeneinander (Startseite): leicht gedreht und überlappend */
+.hero-visual > :first-child:not(:only-child) { transform: rotate(-4deg); position: relative; z-index: 1; }
+.hero-visual > * + * { margin-left: -46px; margin-top: 3.5rem; transform: rotate(4deg); }
 .hero .hint { margin: 1.5rem 0 0; font-size: 0.95rem; color: var(--on-navy-muted); }
 
 .trust {
@@ -565,6 +566,23 @@ a:hover { text-decoration-thickness: 2px; }
 .callout p, .callout li { color: var(--on-navy-muted); }
 .callout .checklist li::before { border-color: #86efac; }
 
+/* Rechenbeispiel (Tankkosten Tracker) */
+.calc { margin: 1.2rem 0 1rem; padding: 0; list-style: none; }
+.calc li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.calc strong { color: #fff; white-space: nowrap; }
+.calc .calc-total { border-bottom: 0; }
+.calc .calc-total span { color: #fff; font-weight: 600; }
+.calc .calc-total strong { color: #86efac; font-size: 1.15rem; }
+.callout .calc-note { margin: 0; font-size: 0.92rem; }
+
 /* ---------- Phone-Mockup ---------- */
 .phone {
   --phone-w: 230px;
@@ -583,6 +601,22 @@ a:hover { text-decoration-thickness: 2px; }
   height: auto;
   border-radius: 1.65rem;
 }
+
+/* Store-Screenshots mit eigenem Rahmen und Titel (Wo ist das?) */
+.promo {
+  --phone-w: 230px;
+  flex: none;
+  width: var(--phone-w);
+  margin: 0;
+}
+.promo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-lg);
+}
+.hero .promo img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 48px rgba(0, 0, 0, 0.35); }
 
 [data-theme="dark"] .img-light { display: none; }
 :root:not([data-theme="dark"]) .img-dark { display: none; }
@@ -760,6 +794,7 @@ a:hover { text-decoration-thickness: 2px; }
   .hero-grid { grid-template-columns: 1fr; padding-top: 3rem; padding-bottom: 3rem; }
   .hero-visual { min-height: 0; margin-top: 1rem; }
   .hero-visual .phone { --phone-w: 170px; }
+  .hero-visual .promo { --phone-w: 210px; }
   .split { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > :first-child { grid-column: 1 / -1; }

@@ -16,7 +16,7 @@
     </nav>
     <h1>Datenschutzerklärung</h1>
     <p class="subtitle">für die App „Tankkosten Tracker“</p>
-    <p class="updated">Stand: 10. September 2026</p>
+    <p class="updated">Stand: 26. November 2026</p>
   </header>
 
   <section>
@@ -40,7 +40,7 @@
   <section>
     <h2>3. Welche Daten verarbeitet werden</h2>
     <h3>3.1 Vom Nutzer eingegebene Fahrzeug- und Tankungsdaten</h3>
-    <p>Wenn der Nutzer die entsprechenden Funktionen verwendet, kann Tankkosten Tracker Fahrzeugname, Marke, Modell, Kraftstoffart und Kilometerstand sowie Tankdatum, Kilometerstand, Liter, Gesamtpreis, Tankstelle und Notiz verarbeiten. Diese Angaben können personenbezogene Informationen enthalten, wenn der Nutzer sie selbst eingibt.</p>
+    <p>Wenn der Nutzer die entsprechenden Funktionen verwendet, kann Tankkosten Tracker Fahrzeugname, Marke, Modell, Kennzeichen, Kraftstoffart und Kilometerstand sowie Tankdatum, Kilometerstand, Liter, Gesamtpreis, die Angabe, ob vollgetankt wurde, Tankstelle und Notiz verarbeiten. Diese Angaben können personenbezogene Informationen enthalten, wenn der Nutzer sie selbst eingibt; das gilt insbesondere für das optionale Kennzeichen.</p>
     <p>Die Daten werden <strong>lokal auf dem Endgerät</strong> in einer SQLite-Datenbank gespeichert. Nach dem aktuellen Funktionsumfang werden sie nicht an den Betreiber oder einen eigenen Server übermittelt.</p>
 
     <h3>3.2 Automatisch berechnete Werte</h3>
@@ -48,6 +48,10 @@
 
     <h3>3.3 Keine Foto-, Kamera- oder Standortdaten</h3>
     <p>Der aktuelle Funktionsumfang von Tankkosten Tracker verwendet keine Kamera, keine Fotobibliothek, keine Standortdaten und keine QR-Code-Funktion. Die App speichert keine Tankbelegfotos.</p>
+
+    <h3>3.4 Datensicherung, Sicherheitskopien und CSV-Dateien</h3>
+    <p>Auf Wunsch des Nutzers erstellt die App eine Sicherungskopie der Datenbank (Backup) oder eine CSV-Datei mit den Tankungen des ausgewählten Fahrzeugs und übergibt sie an den Teilen- bzw. Speicherdialog des Betriebssystems. Wohin die Datei gelangt – etwa in einen Ordner auf dem Gerät, in einen Cloud-Speicher oder in eine E-Mail –, entscheidet allein der Nutzer. Für die weitere Verarbeitung dort gelten die Datenschutzbestimmungen des jeweiligen Anbieters; der Betreiber erhält diese Dateien nicht.</p>
+    <p>Zum Wiederherstellen oder Importieren wählt der Nutzer selbst eine Datei aus, die die App lokal einliest. Vor jeder Wiederherstellung speichert die App den bisherigen Datenstand als Sicherheitskopie im Anwendungsdatenverzeichnis; die letzten drei Sicherheitskopien bleiben erhalten.</p>
   </section>
 
   <section>
@@ -57,6 +61,7 @@
       <li>Speichern, Strukturieren und Anzeigen der vom Nutzer gewünschten Fahrzeug- und Tankungsdaten;</li>
       <li>Bereitstellung der Erfassung, Bearbeitung und Anzeige von Tankungen;</li>
       <li>Berechnung und Anzeige von Verbrauchs-, Kosten- und Kilometerkennzahlen;</li>
+      <li>Datensicherung, Wiederherstellung sowie Export und Import der Tankungen als Datei auf Wunsch des Nutzers;</li>
       <li>Bereitstellung und technische Absicherung dieser Datenschutzerklärungs-Webseite.</li>
     </ul>
     <p>Soweit personenbezogene Daten durch die App unmittelbar aufgrund einer vom Nutzer angeforderten Funktion verarbeitet werden, erfolgt dies zur Erfüllung des vom Nutzer gewünschten Dienstes beziehungsweise auf Grundlage seiner Einwilligung zur Nutzung der jeweiligen Gerätefunktion. Die konkrete Rechtsgrundlage hängt vom jeweiligen Verarbeitungsvorgang ab.</p>
@@ -65,7 +70,7 @@
   <section>
     <h2>5. Geräteberechtigungen und Netzwerkzugriff</h2>
     <p>Tankkosten Tracker fordert im aktuellen Funktionsumfang keine Kamera-, Foto- oder Standortberechtigung an. Die App speichert ihre Daten lokal im vom Betriebssystem bereitgestellten Anwendungsdatenverzeichnis.</p>
-    <p>Die bereitgestellte Android-Konfiguration enthält technische Netzwerkberechtigungen des MAUI-Projekts. Tankkosten Tracker verwendet aktuell jedoch kein eigenes Backend, keine Cloud-Synchronisierung und keinen Netzwerkdienst zur Übertragung der Tankungsdaten.</p>
+    <p>Unter Android fordert die App die Berechtigungen für den Internetzugriff (<code>INTERNET</code>), zum Prüfen der Netzwerkverbindung (<code>ACCESS_NETWORK_STATE</code>) und für die Google-Werbe-ID (<code>com.google.android.gms.permission.AD_ID</code>) an. Sie werden für den Werbebanner und die Einwilligungsabfrage benötigt (siehe Abschnitt 6). Tankkosten Tracker verwendet kein eigenes Backend, keine Cloud-Synchronisierung und keinen Netzwerkdienst zur Übertragung der Tankungsdaten.</p>
   </section>
 
   <section>
@@ -102,7 +107,8 @@
 
   <section>
     <h2>8. Speicherdauer und Löschung</h2>
-    <p>Die lokal gespeicherten Fahrzeug- und Tankungsdaten bleiben grundsätzlich so lange auf dem Gerät gespeichert, bis der Nutzer Tankungen in der App löscht, die App-Daten löscht oder die App deinstalliert. Tankkosten Tracker bietet eine Löschfunktion für Tankungen. Eine zentrale Löschung durch den Betreiber ist nicht möglich, weil die App-Daten nicht auf einem Betreiber-Server gespeichert werden.</p>
+    <p>Die lokal gespeicherten Fahrzeug- und Tankungsdaten bleiben grundsätzlich so lange auf dem Gerät gespeichert, bis der Nutzer Tankungen oder Fahrzeuge in der App löscht, die App-Daten löscht oder die App deinstalliert. Tankkosten Tracker bietet Löschfunktionen für Tankungen und Fahrzeuge (auf Wunsch einschließlich aller Tankungen des Fahrzeugs). Eine zentrale Löschung durch den Betreiber ist nicht möglich, weil die App-Daten nicht auf einem Betreiber-Server gespeichert werden.</p>
+    <p>Sicherheitskopien (Abschnitt 3.4) bleiben im Anwendungsdatenverzeichnis, bis sie durch neuere ersetzt werden oder die App-Daten gelöscht werden; sie können daher auch Daten enthalten, die in der App inzwischen gelöscht wurden. Vom Nutzer exportierte Backups und CSV-Dateien liegen außerhalb der App am gewählten Speicherort und müssen dort vom Nutzer selbst gelöscht werden.</p>
     <p>Da der Betreiber die App-Daten nach dem vorgesehenen Funktionsumfang nicht auf eigenen Servern speichert, liegen diese Daten dem Betreiber grundsätzlich nicht vor und können von ihm nicht zentral gelöscht oder ausgewertet werden. Betriebssysteme, Backups oder Geräteverwaltungsfunktionen können eigene Speichermechanismen verwenden, auf die der Betreiber keinen direkten Einfluss hat.</p>
   </section>
 
@@ -150,7 +156,7 @@
   </section>
 
   <footer>
-    <p>Zuletzt aktualisiert: 10. September 2026</p>
+    <p>Zuletzt aktualisiert: 26. November 2026</p>
   </footer>
 </main>
 </body>

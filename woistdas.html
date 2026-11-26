@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wo ist das? für Android – Gegenstände speichern und wiederfinden</title>
-  <meta name="description" content="Wo ist das? ist die Haushalts-App, mit der du Gegenstände, Standorte, Container und QR-Codes verwaltest. Lokal, ohne Konto, ohne Werbung.">
+  <meta name="description" content="Wo ist das? ist die kostenlose Haushalts-App, mit der du Gegenstände, Standorte, Container und QR-Codes verwaltest. Lokal gespeichert, ohne Konto, alle Funktionen offline.">
   <meta name="color-scheme" content="light dark">
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -46,12 +46,14 @@
           </div>
           <ul class="trust">
             <li>Alle Daten lokal</li>
-            <li>Kein Konto, kein Internet nötig</li>
-            <li>Keine Werbung</li>
+            <li>Kein Konto nötig</li>
+            <li>Alle Funktionen offline</li>
           </ul>
         </div>
-        <div class="showcase">
-          <img src="AppDaten/WoIstDas/vorstellungsgrafik.jpg" alt="Vorstellungsgrafik der App Wo ist das?" width="1488" height="720">
+        <div class="hero-visual">
+          <figure class="promo">
+            <img src="AppDaten/WoIstDas/playstore_screenshot_1_start.png" alt="Startseite von Wo ist das? mit Suchfeld, Schnellaktionen und zuletzt verwendeten Gegenständen" width="1080" height="1920">
+          </figure>
         </div>
       </div>
     </section>
@@ -77,7 +79,42 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="funktionen">
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Screenshots</span>
+          <h2>So sieht die App aus</h2>
+        </div>
+        <div class="gallery" tabindex="0" role="region" aria-label="Screenshots von Wo ist das?">
+          <figure class="shot">
+            <div class="promo"><img src="AppDaten/WoIstDas/playstore_screenshot_1_start.png" alt="Startseite mit Suchfeld, Schnellaktionen und zuletzt verwendeten Gegenständen" width="1080" height="1920" loading="lazy"></div>
+            <figcaption>Startseite</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="promo"><img src="AppDaten/WoIstDas/playstore_screenshot_2_suche.png" alt="Suche nach „lampe“ mit Treffern aus Containern und Gegenständen samt Standortpfad" width="1080" height="1920" loading="lazy"></div>
+            <figcaption>Suche</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="promo"><img src="AppDaten/WoIstDas/playstore_screenshot_3_gegenstand.png" alt="Detailseite eines Gegenstands mit Foto, Kategorie, Menge, Standort, Container und Notiz" width="1080" height="1920" loading="lazy"></div>
+            <figcaption>Gegenstand</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="promo"><img src="AppDaten/WoIstDas/playstore_screenshot_4_standorte.png" alt="Verschachtelte Standorte vom Haus bis zum Regalfach" width="1080" height="1920" loading="lazy"></div>
+            <figcaption>Standorte</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="promo"><img src="AppDaten/WoIstDas/playstore_screenshot_5_qrcode.png" alt="Container-Detailseite mit QR-Code und Schaltfläche zum Drucken oder Teilen" width="1080" height="1920" loading="lazy"></div>
+            <figcaption>QR-Code</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="promo"><img src="AppDaten/WoIstDas/playstore_screenshot_6_darkmode.png" alt="Startseite im Dunkelmodus" width="1080" height="1920" loading="lazy"></div>
+            <figcaption>Dunkelmodus</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="funktionen">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Funktionen</span>
@@ -91,15 +128,16 @@
               <li>Nur der Name ist Pflicht</li>
               <li>Optional: Foto, Kategorie, Menge, Standort, Container und Notiz</li>
               <li>Fotos aufnehmen oder aus der Fotobibliothek wählen</li>
-              <li>Jederzeit bearbeiten und löschen</li>
+              <li>Detailseite mit Standortpfad, Container, Menge und Notiz</li>
+              <li>Jederzeit bearbeiten, in einen anderen Container verschieben oder löschen</li>
             </ul>
           </article>
           <article class="feature reveal">
             <span class="feature-num">02</span>
             <h3>Kategorien</h3>
             <ul class="checklist">
-              <li>Fertige Kategorien wie Werkzeug, Elektro, Garten, Auto oder Haushalt</li>
-              <li>Eigene Kategorien erstellen</li>
+              <li>Zehn fertige Kategorien, z. B. Werkzeug, Elektro, Garten, Auto oder Haushalt</li>
+              <li>Eigene Kategorien direkt beim Anlegen oder Bearbeiten eines Gegenstands erstellen</li>
               <li>Kategorien sind optional</li>
             </ul>
           </article>
@@ -108,17 +146,19 @@
             <h3>Standorte</h3>
             <ul class="checklist">
               <li>Orte in beliebiger Tiefe anlegen, z. B. Haus → Keller → Regal 3 → Fach B</li>
-              <li>Unterstandorte beliebig verschachteln</li>
-              <li>Detailseite mit Unterstandorten, Containern und Gegenständen</li>
+              <li>Jeden Standort einem übergeordneten Standort zuordnen</li>
+              <li>Detailseite mit Unterstandorten, Containern, Gegenständen und QR-Code</li>
+              <li>Beim Löschen wählst du, ob der Inhalt zum übergeordneten Standort wandert oder mitgelöscht wird</li>
             </ul>
           </article>
           <article class="feature reveal">
             <span class="feature-num">04</span>
             <h3>Container und Kisten</h3>
             <ul class="checklist">
-              <li>Kisten, Boxen und andere Behälter anlegen</li>
-              <li>Wird die Kiste umgestellt, ist der Inhalt automatisch am neuen Ort</li>
-              <li>Detailseite mit Standort, QR-Code und Inhalt</li>
+              <li>Kisten, Boxen und andere Behälter anlegen und einem Standort zuweisen</li>
+              <li>Wird die Kiste mit „Standort ändern“ umgestellt, ist der Inhalt automatisch am neuen Ort</li>
+              <li>Detailseite mit Anzahl der Gegenstände, Stück gesamt, Kategorien und QR-Code</li>
+              <li>Vor dem Löschen den Inhalt in einen anderen Container verschieben</li>
             </ul>
           </article>
           <article class="feature reveal">
@@ -134,32 +174,44 @@
             <span class="feature-num">06</span>
             <h3>QR-Codes</h3>
             <ul class="checklist">
-              <li>QR-Code für Container und Standorte erzeugen</li>
-              <li>Ausdrucken und auf Kiste, Regal oder Schublade kleben</li>
+              <li>QR-Code für jeden Container und jeden Standort</li>
+              <li>Drucken oder als Bild teilen und auf Kiste, Regal oder Schublade kleben</li>
+              <li>Beschriftung unter dem Code, z. B. „Container Schublade 1“</li>
               <li>Mit dem Scanner sofort die passende Seite öffnen</li>
-              <li>Kein neuer Code nötig, wenn sich Name oder Inhalt ändern</li>
+              <li>Kein neuer Code nötig, wenn sich Name, Standort oder Inhalt ändern</li>
             </ul>
           </article>
           <article class="feature reveal">
             <span class="feature-num">07</span>
             <h3>Startseite</h3>
             <ul class="checklist">
-              <li>Suchfeld und Schnellaktionen</li>
+              <li>Suchfeld und Schnellaktionen zum Scannen und Anlegen</li>
               <li>Zuletzt verwendete Gegenstände mit Vorschaubild</li>
+              <li>Direkter Zugang zu Containern und Standorten</li>
             </ul>
           </article>
           <article class="feature reveal">
             <span class="feature-num">08</span>
+            <h3>Bedienung und Design</h3>
+            <ul class="checklist">
+              <li>Untere Navigationsleiste mit Start, Suche, Container, Standorte und Anleitung</li>
+              <li>Farben passend zum App-Icon</li>
+              <li>Heller und dunkler Modus, passend zu deinem Gerät</li>
+            </ul>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-num">09</span>
             <h3>Bedienungsanleitung</h3>
             <ul class="checklist">
               <li>Integrierte Anleitung erklärt alle Bereiche der App</li>
+              <li>Dort änderst du auch deine Datenschutzeinstellungen für Werbung</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-alt">
       <div class="wrap split">
         <div class="reveal">
           <span class="eyebrow">Loslegen</span>
@@ -172,10 +224,32 @@
           <p class="muted"><strong>Tipp:</strong> Verwende eindeutige Namen wie „Taschenlampe groß“ statt nur „Lampe“.</p>
         </div>
         <div class="card reveal">
+          <h3>Voraussetzungen</h3>
+          <ul class="checklist">
+            <li>Android 7.0 oder neuer</li>
+            <li>Kamera für das Scannen von QR-Codes und das Aufnehmen von Fotos (optional)</li>
+            <li>Kein Konto nötig, alle Funktionen arbeiten ohne Internetverbindung</li>
+          </ul>
+          <p><a class="btn btn-sm" href="https://play.google.com/store/apps/details?id=com.kneidingersoftwaresolution.woistdas" target="_blank" rel="noopener noreferrer">Bei Google Play ansehen</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid">
+        <div class="card reveal">
+          <h3>Kostenlos dank Werbung</h3>
+          <p>Die App ist kostenlos. Finanziert wird sie über einen Werbebanner von Google AdMob am unteren Bildschirmrand. Nur dieser Banner nutzt das Internet.</p>
+          <p>Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz fragt die App beim Start nach deiner Einwilligung zu personalisierter Werbung. Ändern kannst du sie jederzeit unter <em>Anleitung → Werbung</em>.</p>
+        </div>
+        <div class="card reveal">
           <h3>Datenschutz</h3>
-          <p>Alle Daten bleiben lokal auf deinem Gerät. Die App enthält keine Werbung und kein Tracking.</p>
+          <p>Deine Gegenstände, Fotos und Standorte bleiben lokal auf deinem Gerät und werden nicht an Google oder an mich übertragen.</p>
           <p><a href="AppPrivacyPolicy/WoIstDas/index.html">Datenschutzerklärung der App</a> &middot; <a href="datenschutz.html">Datenschutzübersicht</a></p>
-          <h3 style="margin-top:1.25rem">Support</h3>
+        </div>
+        <div class="card reveal">
+          <h3>Support</h3>
+          <p>Fragen, Fehler oder Ideen? Schreib mir einfach.</p>
           <p><a class="btn btn-sm" href="kontakt.html">Zum Kontakt</a></p>
         </div>
       </div>
