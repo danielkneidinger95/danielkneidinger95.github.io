@@ -33,7 +33,6 @@ FRONT_MATTER = re.compile(r"\A<!--\n(.*?)\n-->\n", re.S)
 HEAD_EXTRA = re.compile(r"<!-- head-extra -->\n(.*?)<!-- /head-extra -->\n", re.S)
 TEXT_TRANSLATION = re.compile(r"\[\[([^|\]]*)\|\|([^\]]*)\]\]")
 ATTR_TRANSLATION = re.compile(r'([\w-]+)="\[\[([^|\]"]*)\|\|([^\]"]*)\]\]"')
-OPENING_TAG = re.compile(r"<[a-zA-Z][^<>]*>")
 RELATIVE_LINK = re.compile(r'(href|src)="(?!https?:|mailto:|#|/)([^"]+)"')
 
 
@@ -108,21 +107,11 @@ def render_header(name):
     return header[:nav_start] + nav
 
 
-def translate_tag(match):
-    """alt="[[de || en]]" -> alt="de" data-en-alt="en" data-i18n="alt" (site.js tauscht)."""
-    tag = match.group(0)
-    if "[[" not in tag:
-        return tag
-    names = []
-
-    def replace(attr):
-        name = attr.group(1)
-        de, en = split_translation(attr, 2, 3)
-        names.append(name)
-        return f'{name}="{de}" data-en-{name}="{en}"'
-
-    tag = ATTR_TRANSLATION.sub(replace, tag)
-    return f'{tag[:-1]} data-i18n="{" ".join(names)}">'
+def translate_attribute(match):
+    """alt="[[de || en]]" -> alt="de" data-en-alt="en" (site.js tauscht beim Sprachwechsel)."""
+    name = match.group(1)
+    de, en = split_translation(match, 2, 3)
+    return f'{name}="{de}" data-en-{name}="{en}"'
 
 
 def translate_text(match):
@@ -131,7 +120,7 @@ def translate_text(match):
 
 
 def translate(html):
-    html = OPENING_TAG.sub(translate_tag, html)
+    html = ATTR_TRANSLATION.sub(translate_attribute, html)
     return TEXT_TRANSLATION.sub(translate_text, html)
 
 

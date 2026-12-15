@@ -27,16 +27,19 @@
     if (s === "de" || s === "en") return s;
     return /^de\b/i.test(navigator.language || "de") ? "de" : "en";
   }
-  // Übersetzte Attribute (z. B. alt, aria-label): data-i18n="alt" + data-en-alt="…"
+  // Übersetzte Attribute: alt="Deutsch" data-en-alt="English" (erzeugt von build.py)
+  var I18N_ATTRS = ["alt", "aria-label", "title"];
+  var I18N_SELECTOR = I18N_ATTRS.map(function (attr) { return "[data-en-" + attr + "]"; }).join(",");
   function swapAttributes(el, lang) {
-    el.dataset.i18n.split(" ").forEach(function (attr) {
+    I18N_ATTRS.forEach(function (attr) {
+      if (!el.hasAttribute("data-en-" + attr)) return;
       if (!el.hasAttribute("data-de-" + attr)) el.setAttribute("data-de-" + attr, el.getAttribute(attr) || "");
       el.setAttribute(attr, el.getAttribute("data-" + lang + "-" + attr));
     });
   }
   function applyLang(lang) {
     root.setAttribute("data-lang", lang);
-    document.querySelectorAll("[data-i18n]").forEach(function (el) { swapAttributes(el, lang); });
+    document.querySelectorAll(I18N_SELECTOR).forEach(function (el) { swapAttributes(el, lang); });
     root.setAttribute("lang", lang);
     if (titleDe === null) titleDe = document.title;
     var en = document.querySelector('meta[name="title-en"]');
