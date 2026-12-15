@@ -880,3 +880,31 @@ html[data-lang="en"] body [lang="de"] { display: none !important; }
 }
 
 .prose .chips { padding-left: 0; }
+
+/* ---------- Screenshots in App-Karten, Rechtstexte EN, 404 ---------- */
+.card-shot {
+  display: flex;
+  justify-content: center;
+  height: 190px;
+  margin: -1.6rem -1.6rem 0;
+  padding-top: 1.4rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+.card-shot img {
+  width: 46%;
+  max-width: 170px;
+  height: auto;
+  align-self: flex-start;
+  border: 5px solid #0f172a;
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+  transition: transform 0.25s ease;
+}
+.app-card:hover .card-shot img { transform: translateY(-6px); }
+
+.lang-summary { padding: 0.8rem 1rem; border-radius: 12px; background: var(--accent-soft); color: var(--text); }
+.lang-divider { padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
+.hero-404 { grid-template-columns: 1fr; min-height: 46vh; }
