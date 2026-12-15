@@ -32,14 +32,20 @@ NOT_PUBLISHED = {"_pages", "_includes", "_site", "build.py", "README.md"}
 FRONT_MATTER = re.compile(r"\A<!--\n(.*?)\n-->\n", re.S)
 HEAD_EXTRA = re.compile(r"<!-- head-extra -->\n(.*?)<!-- /head-extra -->\n", re.S)
 TEXT_TRANSLATION = re.compile(r"\[\[([^|\]]*)\|\|([^\]]*)\]\]")
-ATTR_TRANSLATION = re.compile(r'([\w-]+)="\[\[([^|\]"]*)\|\|([^\]"]*)\]\]"')
 EXTERNAL_PREFIXES = ("http:", "https:", "mailto:", "#", "/")
 
 
-def split_translation(match, first, second):
+def split_translation(de, en):
     """[[Deutsch || English]]: je ein Leerzeichen um || gehört zur Schreibweise."""
-    de, en = match.group(first), match.group(second)
     return de[:-1] if de.endswith(" ") else de, en[1:] if en.startswith(" ") else en
+
+
+def attribute_name_before(text):
+    """Name des Attributs am Ende von text, z. B. 'alt' bei '<img src="a.png" alt'."""
+    start = len(text)
+    while start > 0 and (text[start - 1].isalnum() or text[start - 1] in "-_"):
+        start -= 1
+    return text[start:]
 
 
 def read_include(name):
@@ -118,20 +124,25 @@ def render_header(name):
     return header[:nav_start] + nav
 
 
-def translate_attribute(match):
+def translate_attributes(html):
     """alt="[[de || en]]" -> alt="de" data-en-alt="en" (site.js tauscht beim Sprachwechsel)."""
-    name = match.group(1)
-    de, en = split_translation(match, 2, 3)
-    return f'{name}="{de}" data-en-{name}="{en}"'
+    parts = html.split('="[[')
+    for i in range(1, len(parts)):
+        value, _, rest = parts[i].partition(']]"')
+        de, _, en = value.partition("||")
+        de, en = split_translation(de, en)
+        name = attribute_name_before(parts[i - 1])
+        parts[i] = f'{de}" data-en-{name}="{en}"{rest}'
+    return '="'.join(parts)
 
 
 def translate_text(match):
-    de, en = split_translation(match, 1, 2)
+    de, en = split_translation(match.group(1), match.group(2))
     return f'<span lang="de">{de}</span><span lang="en">{en}</span>'
 
 
 def translate(html):
-    html = ATTR_TRANSLATION.sub(translate_attribute, html)
+    html = translate_attributes(html)
     return TEXT_TRANSLATION.sub(translate_text, html)
 
 
