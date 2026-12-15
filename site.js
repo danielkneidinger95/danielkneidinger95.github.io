@@ -29,7 +29,7 @@
   }
   // Übersetzte Attribute (z. B. alt, aria-label): data-i18n="alt" + data-en-alt="…"
   function swapAttributes(el, lang) {
-    el.getAttribute("data-i18n").split(" ").forEach(function (attr) {
+    el.dataset.i18n.split(" ").forEach(function (attr) {
       if (!el.hasAttribute("data-de-" + attr)) el.setAttribute("data-de-" + attr, el.getAttribute(attr) || "");
       el.setAttribute(attr, el.getAttribute("data-" + lang + "-" + attr));
     });

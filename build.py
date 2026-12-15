@@ -30,16 +30,33 @@ APP_PAGES = {"tankkostentracker.html", "woistdas.html", "parkplatzmerker.html"}
 NOT_PUBLISHED = {"_pages", "_includes", "_site", "build.py", "README.md"}
 
 FRONT_MATTER = re.compile(r"\A<!--\n(.*?)\n-->\n", re.S)
-INCLUDE = re.compile(r"[ \t]*<!-- include ([\w.-]+) -->\n")
 HEAD_EXTRA = re.compile(r"<!-- head-extra -->\n(.*?)<!-- /head-extra -->\n", re.S)
-TEXT_TRANSLATION = re.compile(r"\[\[(.*?) \|\| (.*?)\]\]", re.S)
-ATTR_TRANSLATION = re.compile(r'([\w-]+)="\[\[(.*?) \|\| (.*?)\]\]"')
-TAG_WITH_TRANSLATION = re.compile(r"<[a-zA-Z][^<>]*?\[\[[^<>]*>")
+TEXT_TRANSLATION = re.compile(r"\[\[([^|\]]*)\|\|([^\]]*)\]\]")
+ATTR_TRANSLATION = re.compile(r'([\w-]+)="\[\[([^|\]"]*)\|\|([^\]"]*)\]\]"')
+OPENING_TAG = re.compile(r"<[a-zA-Z][^<>]*>")
 RELATIVE_LINK = re.compile(r'(href|src)="(?!https?:|mailto:|#|/)([^"]+)"')
+
+
+def split_translation(match, first, second):
+    """[[Deutsch || English]]: je ein Leerzeichen um || gehört zur Schreibweise."""
+    de, en = match.group(first), match.group(second)
+    return de[:-1] if de.endswith(" ") else de, en[1:] if en.startswith(" ") else en
 
 
 def read_include(name):
     return (INCLUDES / name).read_text(encoding="utf-8")
+
+
+def expand_includes(content):
+    """Ersetzt Zeilen der Form <!-- include name.html --> durch den Baustein."""
+    lines = []
+    for line in content.splitlines(keepends=True):
+        stripped = line.strip()
+        if stripped.startswith("<!-- include ") and stripped.endswith(" -->"):
+            lines.append(read_include(stripped[len("<!-- include "):-len(" -->")].strip()))
+        else:
+            lines.append(line)
+    return "".join(lines)
 
 
 def parse_page(path):
@@ -93,24 +110,34 @@ def render_header(name):
 
 def translate_tag(match):
     """alt="[[de || en]]" -> alt="de" data-en-alt="en" data-i18n="alt" (site.js tauscht)."""
+    tag = match.group(0)
+    if "[[" not in tag:
+        return tag
     names = []
 
     def replace(attr):
-        names.append(attr.group(1))
-        return f'{attr.group(1)}="{attr.group(2)}" data-en-{attr.group(1)}="{attr.group(3)}"'
+        name = attr.group(1)
+        de, en = split_translation(attr, 2, 3)
+        names.append(name)
+        return f'{name}="{de}" data-en-{name}="{en}"'
 
-    tag = ATTR_TRANSLATION.sub(replace, match.group(0))
+    tag = ATTR_TRANSLATION.sub(replace, tag)
     return f'{tag[:-1]} data-i18n="{" ".join(names)}">'
 
 
+def translate_text(match):
+    de, en = split_translation(match, 1, 2)
+    return f'<span lang="de">{de}</span><span lang="en">{en}</span>'
+
+
 def translate(html):
-    html = TAG_WITH_TRANSLATION.sub(translate_tag, html)
-    return TEXT_TRANSLATION.sub(r'<span lang="de">\1</span><span lang="en">\2</span>', html)
+    html = OPENING_TAG.sub(translate_tag, html)
+    return TEXT_TRANSLATION.sub(translate_text, html)
 
 
 def render_page(path, layout, footer):
     meta, head_extra, content = parse_page(path)
-    content = INCLUDE.sub(lambda m: read_include(m.group(1)), content)
+    content = expand_includes(content)
     body_class = meta.get("body_class")
     html = layout
     for key, value in (
