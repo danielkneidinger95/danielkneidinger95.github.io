@@ -33,7 +33,7 @@ FRONT_MATTER = re.compile(r"\A<!--\n(.*?)\n-->\n", re.S)
 HEAD_EXTRA = re.compile(r"<!-- head-extra -->\n(.*?)<!-- /head-extra -->\n", re.S)
 TEXT_TRANSLATION = re.compile(r"\[\[([^|\]]*)\|\|([^\]]*)\]\]")
 ATTR_TRANSLATION = re.compile(r'([\w-]+)="\[\[([^|\]"]*)\|\|([^\]"]*)\]\]"')
-RELATIVE_LINK = re.compile(r'(href|src)="(?!https?:|mailto:|#|/)([^"]+)"')
+EXTERNAL_PREFIXES = ("http:", "https:", "mailto:", "#", "/")
 
 
 def split_translation(match, first, second):
@@ -56,6 +56,17 @@ def expand_includes(content):
         else:
             lines.append(line)
     return "".join(lines)
+
+
+def absolute_paths(html):
+    """Relative Links auf / beziehen (404-Seite wird unter beliebigen Adressen ausgeliefert)."""
+    for attr in ('href="', 'src="'):
+        parts = html.split(attr)
+        for i in range(1, len(parts)):
+            if not parts[i].startswith(EXTERNAL_PREFIXES):
+                parts[i] = "/" + parts[i]
+        html = attr.join(parts)
+    return html
 
 
 def parse_page(path):
@@ -142,7 +153,7 @@ def render_page(path, layout, footer):
         html = html.replace(key, value)
     html = translate(html)
     if meta.get("absolute_paths") == "true":
-        html = RELATIVE_LINK.sub(r'\1="/\2"', html)
+        html = absolute_paths(html)
     leftover = re.search(r"\{\{\w+\}\}|\[\[|\]\]", html)
     if leftover:
         raise ValueError(f"{path.name}: nicht ersetzter Platzhalter {leftover.group(0)}")
