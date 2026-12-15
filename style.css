@@ -809,3 +809,74 @@ a:hover { text-decoration-thickness: 2px; }
   .main-nav > a, .dropdown > summary { padding: 0.45rem 0.6rem; }
   body { font-size: 1rem; }
 }
+
+/* ---------- Persönliche Seite: Sprache, Porträt, Kennzahlen, FAQ ---------- */
+html:not([data-lang="en"]) body [lang="en"],
+html[data-lang="en"] body [lang="de"] { display: none !important; }
+
+.lang-note { background: var(--accent-soft); color: var(--text); font-size: 0.93rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+
+.lang-toggle {
+  min-width: 2.4rem;
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--on-navy-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.lang-toggle:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+.brand-mark { font-size: 0.85em; letter-spacing: -0.02em; }
+
+.hero-person { align-items: center; }
+.hero-person h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); }
+.hero-portrait { display: flex; justify-content: center; }
+.portrait { display: block; }
+.portrait img {
+  display: block;
+  width: var(--size, 320px);
+  height: var(--size, 320px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.portrait-lg { --size: 320px; }
+.portrait-md { --size: 240px; }
+.hero-compact .hero-grid { padding-top: 3rem; padding-bottom: 3rem; }
+
+.stats { background: var(--navy-2); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 1.6rem; padding-bottom: 1.6rem; }
+.stat { text-align: center; color: var(--on-navy-muted); }
+.stat strong { display: block; font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; color: #fff; line-height: 1.1; }
+.stat span { font-size: 0.95rem; }
+
+.faq { display: grid; gap: 0.75rem; max-width: 760px; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; box-shadow: var(--shadow); }
+.faq summary { cursor: pointer; font-weight: 650; font-size: 1.05rem; }
+.faq details p { margin: 0.75rem 0 0; color: var(--text-muted); }
+
+.chips-lg li { font-size: 0.95rem; }
+
+@media (max-width: 860px) {
+  .hero-person .hero-portrait { order: -1; }
+  .portrait-lg { --size: 200px; }
+  .portrait-md { --size: 160px; }
+}
+@media (max-width: 520px) {
+  .stats-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .main-nav { width: 100%; flex-wrap: wrap; gap: 0.1rem; }
+  .main-nav > a, .dropdown > summary { white-space: nowrap; padding: 0.4rem 0.42rem; font-size: 0.9rem; }
+  .lang-toggle { min-width: 2.1rem; height: 2.1rem; padding: 0 0.4rem; }
+  .theme-toggle { width: 2.1rem; height: 2.1rem; }
+}
+
+.prose .chips { padding-left: 0; }

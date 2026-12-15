@@ -14,6 +14,33 @@
   root.classList.add("js");
   apply(stored() || (media.matches ? "dark" : "light"));
 
+  // Sprache: ?lang=, gespeicherte Wahl, sonst Browsersprache
+  var LANG_KEY = "lang";
+  var titleDe = null;
+  function storedLang() {
+    try { return localStorage.getItem(LANG_KEY); } catch (e) { return null; }
+  }
+  function initialLang() {
+    var m = /[?&]lang=(de|en)/.exec(location.search);
+    if (m) return m[1];
+    var s = storedLang();
+    if (s === "de" || s === "en") return s;
+    return /^de\b/i.test(navigator.language || "de") ? "de" : "en";
+  }
+  function applyLang(lang) {
+    root.setAttribute("data-lang", lang);
+    root.setAttribute("lang", lang);
+    if (titleDe === null) titleDe = document.title;
+    var en = document.querySelector('meta[name="title-en"]');
+    document.title = lang === "en" && en ? en.getAttribute("content") : titleDe;
+    var btn = document.querySelector(".lang-toggle");
+    if (btn) {
+      btn.textContent = lang === "en" ? "DE" : "EN";
+      btn.setAttribute("aria-label", lang === "en" ? "Auf Deutsch wechseln" : "Switch to English");
+    }
+  }
+  root.setAttribute("data-lang", initialLang());
+
   media.addEventListener("change", function (e) {
     if (!stored()) apply(e.matches ? "dark" : "light");
   });
@@ -34,7 +61,18 @@
         try { localStorage.setItem(KEY, next); } catch (e) { /* Speicher gesperrt */ }
       });
       nav.appendChild(btn);
+
+      var langBtn = document.createElement("button");
+      langBtn.type = "button";
+      langBtn.className = "lang-toggle";
+      langBtn.addEventListener("click", function () {
+        var next = root.getAttribute("data-lang") === "en" ? "de" : "en";
+        applyLang(next);
+        try { localStorage.setItem(LANG_KEY, next); } catch (e) { /* Speicher gesperrt */ }
+      });
+      nav.insertBefore(langBtn, btn);
     }
+    applyLang(root.getAttribute("data-lang"));
 
     var dropdown = document.querySelector("details.dropdown");
     if (dropdown) {
